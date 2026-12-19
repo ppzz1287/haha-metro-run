@@ -1,0 +1,231 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>哈哈地铁快跑 · 宇宙超级无敌大大狂欢号</title><link rel="icon" href="./icon64.png"><link rel="apple-touch-icon" href="./icon180.png">
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+:root{--navy:#11547b;--cyan:#058cad;--cream:#fffae8;--shadow:0 3px 0 #13719999,0 6px 15px #14496d33;--pad:12px}
+body{margin:0;height:100vh;background:linear-gradient(#52caff,#ebfcff 64%);color:var(--navy);font:800 16px/1.28 "Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden;text-align:center}
+canvas{position:fixed;top:0;bottom:0;left:0;right:0;z-index:-3}body:before,body:after{content:'';position:fixed;top:0;bottom:0;left:0;right:0;pointer-events:none;z-index:-2;background:linear-gradient(transparent 71%,#16496e45)}
+body:after{opacity:var(--gold,0);background:linear-gradient(160deg,#ff7c8a15 0%,transparent 50%,#73397938)}
+body:not(.ready)>*:not(#loading){visibility:hidden}.ready #loading{display:none}#loading{position:absolute;top:46%;width:100%;font-size:18px;letter-spacing:2px}
+body:not(.playing) .live,body.playing .home,body:not(.over) #ticket,body.over #hint,body.over #logo,body.playing #logo,body.playing footer,body.over header>*:not(#sound){display:none}
+button{font:inherit;cursor:pointer;color:inherit;border:0;padding:0;transition:transform .17s}button:active{transform:scale(.955) translateY(2px)}
+svg{width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:fixed;top:calc(var(--top) + 12px);top:calc(var(--top) + clamp(12px,3vh,36px));left:calc(var(--pad) + var(--left));right:calc(var(--pad) + var(--right));display:flex;align-items:center;grid-gap:12px;gap:12px;font-size:14px;font-size:clamp(14px,2vh,22px);z-index:4}
+.pill{display:flex;align-items:center;justify-content:center;grid-gap:.48em;gap:.48em;height:2.62em;padding:0 1em 0 .8em;border-radius:2em;background:linear-gradient(white,var(--cream));box-shadow:var(--shadow);border:2px solid white;white-space:nowrap}
+.pill strong,.pill b{font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;font-weight:900;letter-spacing:.025em}
+#sound{min-height:40px;padding:0 .76em;grid-gap:.34em;gap:.34em;color:#057fa8}
+#sound[aria-pressed=false]{background:#fff1dd;color:#a94d24}
+@media(max-width:359px){body.playing #sound{padding:0;min-width:40px}body.playing #sound span{display:none}}#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#sound:last-child{margin-left:0}body.over #sound{margin-left:auto}
+#record svg{color:#dc8020;fill:#ffd055;stroke-width:1.7}
+#record{font-size:.95em}
+#brand,#gauge{margin-right:auto}
+#brand{background:linear-gradient(#13bbd6,#0785b4);color:white;letter-spacing:.09em;font-size:.96em;text-shadow:0 1px 1px #11547b5c}
+#brand svg{color:#fff4a9}
+#gauge{padding-left:.28em;grid-gap:.66em;gap:.66em}
+#station{display:flex;grid-gap:.4em;gap:.4em;align-items:center;padding:.33em .69em .33em .55em;background:#078bac;color:white;border-radius:32px;font-size:.9em}
+#station svg{width:1em;height:1.3em;color:#ffdf80;fill:currentColor;stroke:none}
+#dist{font-size:1.15em;min-width:3em;text-align:left}#hearts{padding-left:.59em;grid-gap:.35em;gap:.35em}#score{font-size:1.18em;min-width:1.2em}.heart{width:1.64em;height:1.64em;stroke:none;filter:drop-shadow(0 2px 0 #bf356e)}
+#logo{position:fixed;top:3%;left:50%;width:70vw;max-width:930px;width:min(70vw,101vh,930px);transform:translateX(-50%);filter:drop-shadow(0 5px 3px #17487638);pointer-events:none}
+#logo img{width:100%;display:block}
+footer{position:fixed;bottom:calc(var(--bottom) + 3vh);width:100%;display:flex;flex-direction:column;grid-gap:10px;gap:10px;grid-gap:clamp(10px,2vh,22px);gap:clamp(10px,2vh,22px);align-items:center}
+#start{position:relative;display:flex;justify-content:center;align-items:center;grid-gap:.59em;gap:.59em;padding:.53em 1.33em .65em 1.55em;font-size:20px;font-size:clamp(20px,3.35vh,34px);letter-spacing:.07em;font-weight:900;color:#743907;text-shadow:0 1px #fff4ad;box-shadow:inset 0 -5px 0 #f68a2c, inset 0 3px #fffaad,0 5px 0 #0879a2,0 9px 16px #12456848;background:linear-gradient(#ffe785,#ffb437 88%);border-radius:2em;border:3px solid white;white-space:nowrap}
+#start svg{width:1.05em;height:1.05em;stroke:#854517;stroke-width:1.6;fill:white}
+#hint{display:flex;align-items:center;grid-gap:1.22em;gap:1.22em;font-size:12px;font-size:clamp(12px,1.75vh,17px);border-radius:3em;padding:.47em 1.23em;background:#10486dd9;color:white;border:1px solid #fff8;box-shadow:0 3px 10px #21567850;letter-spacing:.03em}
+#hint span{display:flex;grid-gap:.28em;gap:.28em;align-items:center}kbd{font:900 1.13em/1.14 system-ui;display:inline-block;border-radius:.28em;min-width:1.35em;padding:0 .13em .09em;color:var(--navy);background:var(--cream);box-shadow:0 2px #a2d3e2}
+
+body.over:before{background:#09385461;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#ticket{position:fixed;top:46%;left:50%;width:88vw;max-width:440px;transform:translate(-50%,-50%) rotate(-1deg);background:#fff8e6;border:4px solid white;border-radius:26px;box-shadow:0 7px #0c6593,0 18px 42px #18355349;overflow:hidden}
+.cap{background:linear-gradient(110deg,#16bdbd,#0983bd);color:white;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;letter-spacing:.08em}.cap span{display:flex;align-items:center;grid-gap:7px;gap:7px}.cap small{color:#fff2a6}
+#ticket h1{font-size:19px;font-size:clamp(19px,3.28vh,30px);letter-spacing:.08em;margin:.82em 0 .17em}
+#total{font:900 42px/1.18 system-ui;font:900 clamp(42px,8vh,71px)/1.18 system-ui;color:#078aac;letter-spacing:-.05em}
+#ticket section{margin:1.28em 0 0;border-top:2px dashed #c1d6d1;display:flex;justify-content:space-evenly;padding:1em 0;align-items:center}
+#ticket section span{display:flex;grid-gap:6px;gap:6px;align-items:center}#ticket section strong{color:#077da9;font-size:1.22em}
+#ticket i{display:block;margin:0 24px 18px;height:15px;background:repeating-linear-gradient(90deg,#3f7891 0 2px,transparent 2px 4px,#3f7891 4px 8px,transparent 8px 10px,#3f7891 10px 11px,transparent 11px 16px);opacity:.48}
+body.over footer{bottom:10%}
+@media(max-aspect-ratio:4/5){#logo{width:95vw;top:15%}footer{bottom:calc(9% + var(--bottom))}#start{font-size:22px;font-size:clamp(22px,6vw,30px)}#hint{grid-gap:1em;gap:1em;font-size:11px;font-size:clamp(11px,3.2vw,16px)}header{grid-gap:7px;gap:7px;font-size:12px;font-size:clamp(12px,3.55vw,17px)}#brand{letter-spacing:.02em}.pill{padding-right:.77em}body.over footer{bottom:12%}}
+@media(max-height:520px) and (orientation:landscape){#logo{width:48vw;width:min(59vw,105vh);top:3%}header{font-size:13px;grid-gap:8px;gap:8px}#brand{display:none}#record{margin-right:auto}footer{bottom:4%;grid-gap:10px;gap:10px}#start{font-size:17px;padding:.39em 1.17em .52em}#hint{font-size:11px}#ticket{width:320px;top:40%;font-size:14px}#ticket i{display:none}.cap,#ticket section{padding:.58em 1em}#ticket section,#ticket h1{margin-top:.55em}body.over footer{bottom:6%}}
+@media(max-width:340px){#brand{display:none}#record{margin-right:auto}#hint{grid-gap:.65em;gap:.65em}}
+</style>
+<body><div id="loading" role="status"><img alt="" src="./icon180.png" width="104" height="104"><h1>哈哈地铁快跑</h1><p id="status">宇宙超级无敌大大狂欢号即将发车…</p><button hidden id="retry">重新加载</button></div>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<linearGradient id="berry" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffabcc"/><stop offset=".52" stop-color="#ff6198"/><stop offset="1" stop-color="#ef3572"/></linearGradient>
+<symbol id="love" viewBox="0 0 32 32"><path fill="url(#berry)" d="M16 29C12 26 1 19 1 11A8.5 8.5 0 0 1 16 6 8.5 8.5 0 0 1 31 11C31 19 20 26 16 29"/><path d="M5 12q0-5 5-5" stroke="white" stroke-width="2.6"/></symbol>
+<symbol id="train" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="16" rx="4"/><path d="M8 18l-3 4m11-4 3 4M4 11h16M12 3v8M8 14.6h.2m7.6 0h.2M7 21h10"/></symbol>
+</defs></svg>
+<header>
+<div class="pill home" id="brand"><svg><use href="#train"/></svg>宇宙超级无敌大大狂欢号</div>
+<div class="pill home" id="record"><svg viewBox="0 0 24 24"><path d="M8 3H3v2q0 6 5 6m8-8h5v2q0 6-5 6M6 2h12q0 13-6 13T6 2M12 15v4m-5 2h10"/></svg><strong id="recordText">0 m</strong></div>
+<div class="pill live" id="gauge"><span id="station"><svg viewBox="0 0 24 24"><path d="M12 24C8 18 3 13 3 9a9 9 0 0 1 18 0c0 4-5 9-9 15m0-11a4 4 0 1 0 0-8 4 4 0 1 0 0 8"/></svg><span id="lineName">灯塔海湾</span></span><strong id="dist">0 m</strong></div>
+<div class="pill live" id="hearts"><svg class="heart"><use href="#love"/></svg><strong id="score">0</strong></div>
+<button class="pill" id="sound" aria-label="音效" aria-pressed="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l5-5v16l-5-5H3Z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg><span>音效</span></button>
+</header><style>
+.cap{grid-gap:6px;gap:6px;font-size:13px;font-size:clamp(13px,3.7vw,16px);letter-spacing:.025em;white-space:nowrap;padding-left:10px;padding-left:clamp(10px,3vw,22px);padding-right:10px;padding-right:clamp(10px,3vw,22px)}
+@media(max-width:480px){
+ body:not(.playing):not(.over) header{grid-gap:5px;gap:5px;font-size:12px;font-size:clamp(12px,3.3vw,15px)}
+ body:not(.playing):not(.over) #brand{display:flex;letter-spacing:0;margin-right:auto;padding-left:.62em;padding-right:.62em;grid-gap:.28em;gap:.28em}
+ #record{grid-gap:.25em;gap:.25em;padding-left:.55em;padding-right:.55em;margin-right:0}
+ body:not(.playing) #sound{width:40px;padding:0}
+ body:not(.playing) #sound span{display:none}
+}
+@media(max-width:350px){#brand svg{display:none}.cap{font-size:12px}.cap span{grid-gap:4px;gap:4px}}
+@media(max-height:520px) and (orientation:landscape){body:not(.playing):not(.over) #brand{display:flex}#record{margin-right:0}}
+#powerups{position:fixed;pointer-events:none;z-index:3}
+body:not(.playing) #powerups{display:none}
+@media(max-width:380px){#ticket section{font-size:12px}#ticket section span{grid-gap:3px;gap:3px}}
+#powerups{top:calc(var(--top) + 12px + 52px);top:calc(var(--top) + clamp(12px,3vh,36px) + clamp(52px,7vh,72px));left:calc(var(--pad) + var(--left));display:flex;grid-gap:7px;gap:7px}
+.buff{border:2px solid white;border-radius:22px;box-shadow:0 3px 0 #0c6295a6,0 5px 14px #123a643d;font-size:14px;font-size:clamp(14px,2vh,18px);color:#fff;background:linear-gradient(#0dadbf,#036493);text-shadow:0 1px #083e63;white-space:nowrap}
+.buff{overflow:hidden;position:relative;padding:6px 13px 9px 7px}
+.buff img{vertical-align:middle;margin:-.47em .15em -.47em -.22em;height:2.38em;width:2.38em;filter:drop-shadow(0 1px 1px #15558455)}
+.buff b{margin-left:8px;font:900 1.04em system-ui;font-variant-numeric:tabular-nums}
+.buff:after{content:'';position:absolute;bottom:0;left:0;height:5px;background:#94fafa;width:var(--remain)}
+#guard{background:linear-gradient(#ffed86,#ffb526);color:#743907;text-shadow:0 1px #fff4ad}
+#guard:after{background:#f3781c}
+@media(max-height:480px){#powerups{top:calc(var(--top) + 58px)}.buff{font-size:12px;padding:4px 10px 6px}}
+</style>
+<div class="live" id="powerups">
+<div class="buff" id="pull" hidden><img id="magnetArt" src="./img0.webp" alt="">磁铁<b></b></div>
+<div class="buff" id="guard" hidden><img id="guardArt" src="./img1.webp" alt="">无敌<b></b></div>
+</div>
+
+<audio id="sunset" preload="metadata" loop hidden src="./sunset.m4a"></audio>
+<div id="logo"><img src="./img2.webp" alt="哈哈地铁快跑"></div>
+<article id="ticket"><div class="cap"><span><svg><use href="#train"/></svg>宇宙超级无敌大大狂欢号</span></div><h1>本次旅程</h1><strong id="total">0</strong> 米<section><span><svg class="heart"><use href="#love"/></svg>爱心 <strong id="count">0</strong></span><span>换乘 <strong id="swaps">0</strong></span><span>最远 <strong id="longest">0</strong>米</span></section><i></i></article>
+<footer><button disabled id="start"><span id="go">开始跑酷</span><svg viewBox="0 0 24 24"><path d="M5 4q0-2 2-1l14 8q2 1 0 2L7 21q-2 1-2-1Z"/></svg></button>
+<div id="hint"><span><kbd>↔</kbd>左右滑换道</span><span><kbd>↑</kbd>上滑跳跃</span><span><kbd>↓</kbd>下滑翻滚</span></div></footer>
+
+<style>
+#challenge{
+ --blue:#078aac;--mint:#008464;--rose:#c43457;--gutter:18px;
+ position:fixed;top:0;bottom:0;left:0;right:0;margin:auto;padding:0;width:92vw;max-width:450px;
+ max-height:calc(100vh - 36px - var(--top) - var(--bottom));
+ border:4px solid white;border-radius:26px;background:#fff8e6;box-shadow:0 7px #0c6593,0 18px 42px #18355349;
+ color:var(--navy);text-align:center;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;
+}
+#challenge,#challenge *{touch-action:pan-y}
+#challenge::backdrop{background:#123d623d;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#challenge .cap,#ticket .cap{justify-content:center}
+#challenge .cap{padding:10px var(--gutter)}
+#challenge h2{display:flex;align-items:center;grid-gap:.32em;gap:.32em;margin:0;font-weight:900;
+ font-size:21px;font-size:clamp(21px,4.7vh,26px);letter-spacing:.055em;line-height:1.15;text-shadow:0 2px #00628c40}
+#quizHeading img{width:1.9em;height:1.9em;object-fit:contain;flex:none;pointer-events:none}
+#challenge p{margin:0}
+#challenge .paper{padding:19px var(--gutter) 21px}
+#challenge .invitation{display:flex;align-items:center;justify-content:center;grid-gap:.7em;gap:.7em;
+ font-size:13px;font-size:clamp(13px,3.5vw,15px);color:#087d9f;line-height:1.35}
+#challenge .invitation:before,#challenge .invitation:after{
+ content:'';height:8px;flex:1;max-width:52px;
+ background:radial-gradient(circle at calc(100% - 4px) 50%,#fff8e6 1.5px,#37b5b6 2px 3.5px,transparent 4px),
+ linear-gradient(90deg,transparent,#37b5b6) left center / calc(100% - 7px) 2px no-repeat
+}
+#challenge .invitation:after{transform:rotate(180deg)}
+#prompt{margin:10px 0 17px;line-height:1.4;font-size:18px;font-size:clamp(18px,4.95vw,22px);font-weight:900;text-wrap:balance}
+#prompt span{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#answers{display:grid;grid-gap:10px;gap:10px}
+#answers button{display:flex;align-items:center;grid-gap:.75em;gap:.75em;text-align:left;line-height:1.33;
+ font-size:15px;font-size:clamp(15px,3.98vw,17px);padding:.46em .92em .46em .6em;min-height:47px;
+ color:var(--navy);background:#fffefa;border:1.6px solid #acd6da;box-shadow:0 2px #b3d8d6;border-radius:15px}
+#answers b{display:grid;align-items:center;justify-items:center;flex:none;width:1.85em;height:1.85em;border-radius:50%;color:white;
+ background:linear-gradient(135deg,#14b9b8,#0785b6);font:900 1em/1 'Trebuchet MS',system-ui,sans-serif}
+#answers button:after{content:'';margin-left:auto;flex:none;width:13px;height:13px;border:2px solid #bad8d9;border-radius:50%}
+#answers button:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+#answers button:enabled:hover,#answers button:enabled:focus-visible{border-color:#0ca7b9;background:#e9fbff}
+#answers .right{background:#e0fff0;color:#006653;border-color:#29c694;box-shadow:0 2px #1caa8c}
+#answers .wrong{background:#fff0f1;color:#b62e4f;border-color:#ff8698;box-shadow:0 2px #e76d86}
+#answers .right b{background:var(--mint)}
+#answers .wrong b{background:var(--rose)}
+#answers .right:after,#answers .wrong:after{width:auto;height:auto;border:0;font-size:1.24em;line-height:1;font-weight:900}
+#answers .right:after{content:'✓'}
+#answers .wrong:after{content:'×'}
+#challenge .stub{position:relative;border-top:2px dashed #b9d4d1;padding:14px var(--gutter) 17px}
+#challenge .stub:before,#challenge .stub:after{position:absolute;content:'';height:16px;width:8px;top:-11px;
+ border-radius:0 14px 14px 0;background:#116893;border:3px solid white;border-left:none;left:0}
+#challenge .stub:after{left:auto;right:0;transform:rotate(180deg)}
+#challenge .response{line-height:1.4}
+#feedback{font-size:14px}
+#challenge[data-result=wrong] #feedback{color:var(--rose);font-size:15px;font-size:clamp(15px,4vw,17px)}
+#challenge[data-result=correct] #feedback{color:var(--mint);font-size:19px}
+#challenge #solution:not(:empty){font-size:14px;font-size:clamp(14px,3.85vw,16px);margin-top:4px}
+#challenge[data-result=wrong] #solution{color:var(--mint)}
+#advance{color:white;font-size:17px;margin-top:12px;letter-spacing:.06em;white-space:nowrap;
+ border-radius:40px;min-width:57%;padding:.55em 1.6em .64em;border:2px solid white;
+ box-shadow:0 3px #0c6593,0 5px 8px #11547b22;background:linear-gradient(110deg,#13b9b9,#0783b9)}
+#advance:after{content:'›';font-size:1.28em;line-height:.7;vertical-align:-.04em;color:#fff2a6;padding-left:.5em}
+#challenge .serial{margin-top:14px;display:flex;align-items:center;grid-gap:10px;gap:10px;color:var(--blue)}
+#challenge .serial i{flex:1;height:15px;background:repeating-linear-gradient(90deg,#3f7891 0 2px,transparent 2px 4px,#3f7891 4px 8px,transparent 8px 10px,#3f7891 10px 11px,transparent 11px 16px);opacity:.48}
+#challenge .serial svg{width:18px;height:18px}
+#quizMeters{font:900 15px/1 system-ui;white-space:nowrap}
+@media(max-height:670px){
+ #challenge{--gutter:14px}
+ #challenge .cap{padding-top:5px;padding-bottom:5px}
+ #challenge .paper{padding-top:10px;padding-bottom:13px}
+ #prompt{margin:5px 0 10px;font-size:16px}
+ #answers{grid-gap:7px;gap:7px}
+ #answers button{font-size:14px;padding:.32em .7em;min-height:40px}
+ #challenge .stub{padding-top:9px;padding-bottom:9px}
+ #challenge .serial{margin-top:8px}
+ #challenge .serial i{height:11px}
+ #advance{font-size:16px;margin-top:6px;padding-top:.43em;padding-bottom:.5em}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #challenge{width:93vw;max-width:660px;border-radius:19px;transform:none}
+ #challenge .cap{padding-top:3px;padding-bottom:3px}
+ #challenge h2{font-size:19px}
+ #answers{grid-template-columns:repeat(2,1fr);grid-gap:7px 10px;gap:7px 10px}
+ #challenge .response{display:flex;justify-content:center;align-items:center;grid-gap:14px;gap:14px}
+ #advance{min-width:auto;margin:0;padding-left:1em;padding-right:1em}
+ #challenge .serial{margin-top:4px}
+}
+@media(max-height:360px){#challenge .serial{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ #challenge[open]{animation:ticketIn .22s ease-out}
+ @keyframes ticketIn{from{opacity:0;transform:scale(.94) translateY(12px)}}
+}
+</style>
+<dialog id="challenge" aria-labelledby="quizHeading" aria-describedby="prompt">
+ <div class="cap">
+  <h2 id="quizHeading" tabindex="-1" autofocus><img src="./img3.webp" alt="" draggable="false">复活挑战</h2>
+ </div>
+ <div class="paper">
+  <p class="invitation">答对这道题，陪哈哈继续狂欢！</p>
+  <h3 id="prompt"></h3>
+  <div id="answers" role="group" aria-labelledby="prompt"></div>
+ </div>
+ <div class="stub">
+  <div class="response">
+   <div aria-live="polite"><p id="feedback"></p><p id="solution"></p></div>
+   <button type="button" id="advance" hidden></button>
+  </div>
+  <div class="serial"><svg aria-hidden="true"><use href="#train"/></svg><i aria-hidden="true"></i><strong id="quizMeters"></strong></div>
+ </div>
+</dialog>
+
+<style>:root{--left:var(--safe-area-inset-left,0px);--right:var(--safe-area-inset-right,0px);--bottom:var(--safe-area-inset-bottom,0px);--top:var(--safe-area-inset-top,0px);}@supports(padding:env(safe-area-inset-top)){:root{--left:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--right:var(--safe-area-inset-right,env(safe-area-inset-right,0px));--bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));}}#loading{position:fixed;top:49%;transform:translateY(-50%);letter-spacing:0}
+#loading img{border-radius:26px;box-shadow:0 4px 0 #0679a8;border:3px solid #fff}
+#loading h1{font-size:26px;margin:18px 0 10px}#loading p{font-size:14px}
+#retry{padding:12px 28px;background:#ffe370;border-radius:30px}
+#challenge:not([open]),[hidden]{display:none!important}
+#challenge[open]{z-index:20;overflow:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#challenge[open] *{touch-action:pan-y}
+#challenge[open]{max-height:calc(100vh - var(--top) - var(--bottom) - 20px);top:var(--top);bottom:var(--bottom)}
+#challenge button,#answers button span,header>*{min-width:0;overflow-wrap:break-word}
+header>*{flex-shrink:0}
+header{justify-content:space-between}
+#logo{pointer-events:none}
+@media(max-width:390px){#hint{letter-spacing:0;padding-left:8px;padding-right:8px}#record{max-width:32vw}header{left:7px;right:7px;gap:4px;grid-gap:4px}.pill{padding-right:7px}#dist{font-size:1em}#station{padding-right:5px}#sound{padding:0 6px}}
+@media(max-width:350px){body.playing #station svg{display:none}#brand{font-size:10px}#record{font-size:11px}}
+@media(max-height:480px){#ticket{top:46%}#powerups{top:calc(var(--top) + 51px)}}
+@supports (height:100dvh){body{height:100dvh}#challenge[open]{max-height:calc(100dvh - var(--top) - var(--bottom) - 20px)}}
+.noGap .pill>*+*,.noGap #station>*+*,.noGap #hint span>*+*,.noGap .cap span>*+*,.noGap #start>*+*,.noGap .buff>*+*,.noGap #answers button>*+*,.noGap #challenge h2>*+*{margin-left:.34em}
+.noGap #hint span+span,.noGap header #sound,.noGap .serial>*+*{margin-left:8px}
+.noGap footer>*+*{margin-top:10px}
+@media (max-height:440px) and (orientation:landscape){
+ #challenge .serial{display:none}
+ #challenge .paper{padding:5px 14px 8px}
+ #challenge .stub{padding:5px 14px}
+ #prompt{font-size:15px;margin:4px 0 7px}
+ #answers button{min-height:37px;font-size:13px}
+ #challenge .invitation{font-size:12px}
+ #challenge .response{gap:8px}
+ #challenge #solution{font-size:13px}
+}
+</style><script src="./boot.js" defer></script></body></html>
